@@ -1,0 +1,11 @@
+TITLE, "SQLite 拡張特化 ネイティブ SQL サンプル (PRAGMA / WAL 保全)"
+; SQLite 固有の PRAGMA コマンドを Db_NativeSql で直接送信
+COMMAND, "SQLITE_NATIVE_CHECK"
+,PARAM, "PROFILE_NAME"
+,SEQUENCE, 010, Param_Set, "PROFILE_NAME", "Local_Factory_QC"
+,SEQUENCE, 020, Db_Open, "$PROFILE_NAME$"
+,SEQUENCE, 030, Db_NativeSql, "sqlite", "PRAGMA journal_mode;", "Query"
+,SEQUENCE, 040, Db_NativeSql, "sqlite", "PRAGMA integrity_check;", "Query"
+,SEQUENCE, 050, Db_NativeSql, "sqlite", "PRAGMA wal_checkpoint(TRUNCATE);", "NonQuery"
+,SEQUENCE, 060, Db_Close
+,SEQUENCE, 070, Exit
