@@ -1,10 +1,10 @@
 ﻿COMMAND, "DB_SQLite", "RESULT"
 ; SQLite ローカルファイル DB 連携・オフライン退避キュー検証
-,PARAM, PROFILE, Text, "接続プロファイル", "Profile_SQLite"
+,PARAM, PROFILE, Text, "接続プロファイル", "Local_Factory_QC"
 ,PARAM, SN, Text, "シリアル番号", "SN-20261204-0001"
 ,SEQUENCE, 010, Db_Open, "$PROFILE$", "default"
 ,SEQUENCE, 020, Db_Begin, "default", "ReadCommitted"
-,SEQUENCE, 030, Db_InsertRow, "qc_inspections", "B5:E5", "B6:E6", "ON"
+,SEQUENCE, 030, Db_InsertRow, "qc_inspections", "Sheet1!B5:E5", "Sheet1!B6:E6", "ON"
 ,SEQUENCE, 040, Db_Commit, "default"
 ,SEQUENCE, 050, Db_SelectToRange, "SELECT serial_no, judgement FROM qc_inspections LIMIT 10", "A10"
 ,SEQUENCE, 060, Db_SyncQueue, "$PROFILE$", "20"
