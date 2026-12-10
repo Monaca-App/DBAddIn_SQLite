@@ -1,3 +1,8 @@
+; ==============================================================================
+; DB Macro Script: DB_SQLite_WalSafety_Sample
+; 生成AI: Antigravity (Gemini 4 Carbon (Medium))
+; ==============================================================================
+
 ; ======================================================================
 ; DBAddIn_SQLite 拡張固有 データ保全マクロスクリプト（WAL・整合性検査）
 ; 対象拡張: DbAnalysis.SQLite (SQLite 固有 PRAGMA 機能)
@@ -8,6 +13,7 @@ COMMAND, "SQLite_EnableWal", "RESULT"
 ; [SQLite固有] WAL モード有効化と同期レベル設定（読み書き並行性・耐停電性向上）
 ,PARAM, SYNC_MODE, List, "synchronous設定", "NORMAL", "FULL", "OFF"
 ,PARAM, RESULT, Work, "実行結果", ""
+
 ,SEQUENCE, 010, Db_Scalar, "PRAGMA journal_mode=WAL"
 ,SEQUENCE, 020, Db_Execute, "PRAGMA synchronous=$SYNC_MODE$"
 ,SEQUENCE, 030, Exit, "$RESULT$", 0
@@ -15,11 +21,13 @@ COMMAND, "SQLite_EnableWal", "RESULT"
 COMMAND, "SQLite_WalCheckpoint", "RESULT"
 ; [SQLite固有] WAL ログを本体 .db ファイルへ安全に反映・縮小 (バックアップ前推奨)
 ,PARAM, RESULT, Work, "実行結果", ""
+
 ,SEQUENCE, 010, Db_Query, "PRAGMA wal_checkpoint(TRUNCATE)"
 ,SEQUENCE, 020, Exit, "$RESULT$", 0
 
 COMMAND, "SQLite_IntegrityCheck", "RESULT"
 ; [SQLite固有] DB ファイルの物理破損・インデックス不整合を検査 (正常時は ok)
 ,PARAM, RESULT, Work, "検査結果(ok)", ""
+
 ,SEQUENCE, 010, Db_Scalar, "PRAGMA integrity_check"
 ,SEQUENCE, 020, Exit, "$RESULT$", 0
