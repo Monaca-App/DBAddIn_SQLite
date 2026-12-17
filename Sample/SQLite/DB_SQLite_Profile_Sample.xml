@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- ====================================================================== -->
+<!-- DBAddIn 接続プロファイル サンプル: SQLite (WAL モード対応ローカル DB) (DbAnalysis.SQLite) -->
+<!-- 形式: DpapiProfileStore 標準 XML (EncryptedSecret は空文字で配布) -->
+<!-- 利用方法: DB.exe のプロパティ設定画面でパスワードを入力し DPAPI 暗号化保存してください -->
+<!-- ====================================================================== -->
+<DbProfiles>
+  <!-- 1. 書き込み・登録用プロファイル (Read-Only OFF) -->
+  <Profile Name="Local_Factory_QC" ProviderId="sqlite" HostOrPath=".\data\factory_qc.db" Port="0" DatabaseName="factory_qc" UserName="" EncryptedSecret="" IsReadOnly="false" EnableAuditHash="true" EnableOfflineQueue="true" />
+  <!-- 2. 閲覧専用プロファイル (Read-Only ガード ON: 誤更新・誤削除を物理ブロック) -->
+  <Profile Name="Local_Factory_QC_RO" ProviderId="sqlite" HostOrPath=".\data\factory_qc.db" Port="0" DatabaseName="factory_qc" UserName="" EncryptedSecret="" IsReadOnly="true" EnableAuditHash="false" EnableOfflineQueue="false" />
+</DbProfiles>
