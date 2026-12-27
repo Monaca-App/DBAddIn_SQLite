@@ -22,7 +22,7 @@
 > [!NOTE]
 > **公開ステータスおよび利用前提**  
 > 本アドオンは **Active (v0.9.7)** 製品です。  
-> [DBAddIn 本体](https://github.com/Monaca-App/DBAddIn) 上で動作する選択購入型アドオン（対応ライセンスファイル：`DBAddIn_SQLite.License`、ライセンス未配置時は 10 分間の期間限定試用モードで動作）として提供されます。詳細マニュアルは **[SQLite 取扱説明書](./Manual/SQLite/SQLite取扱説明書.Md)** 、システム設計仕様は **DBAddIn設計仕様書.md** をご参照ください。
+> [DBAddIn 本体](https://github.com/Monaca-App/DBAddIn) 上で動作する選択購入型アドオン（対応ライセンスファイル：`DBAddIn_SQLite.License`、ライセンス未配置時は 10 分間の期間限定試用モードで動作）として提供されます。詳細マニュアルは **[SQLite 取扱説明書](./Manual/SQLite/SQLite取扱説明書.Md)** をご参照ください。
 
 ---
 
